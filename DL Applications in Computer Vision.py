@@ -1,9 +1,9 @@
 """
 This program is a partial MNIST classifier using AlexNet. It accepts three parameters provided as a command line input. The first two inputs are two digits between 0-9 which are used to train and test the classifier and the third parameter controls the number of training epochs.
-Syntax: python assignment.py <number> <number> <number>
+Syntax: python "DL Applications in Computer Vision.py" <digit> <digit> <epochs>
 
 For example, to train and test AlexNet with 1 and 2 MNIST samples with 4 training epochs, the command line input should be:
-python assignment.py 1 2 4
+python "DL Applications in Computer Vision.py" 1 2 4
 """
 
 """
@@ -42,7 +42,7 @@ class AlexNet(nn.Module):
         )
         self.classifier = nn.Sequential(
             nn.Dropout(0.5),
-            nn.Linear(4608, 2048),
+            nn.Linear(32 * 7 * 7, 2048),  # 28x28 input -> two 2x2 max-pools -> 7x7 with 32 channels
             nn.ReLU(),
             nn.Dropout(0.5),
             nn.Linear(2048, 1024),
@@ -52,7 +52,7 @@ class AlexNet(nn.Module):
     
     def forward(self, x):
         x = self.feature(x)
-        x = x.view(-1, 4608)
+        x = x.view(x.size(0), -1)
         x = self.classifier(x)
         return x
 
@@ -105,8 +105,7 @@ def test(model,test_loader):
         if torch.cuda.is_available():
             data, target = data.cuda(), target.cuda()
         with torch.no_grad():
-            data, target = Variable(data), Variable(target)
-        output = model(data)
+            output = model(data)
         test_loss += F.cross_entropy(output, target, reduction='sum').item()#size_average=False
         pred = output.data.max(1, keepdim=True)[1] # get the index of the max log-probability
         correct += pred.eq(target.data.view_as(pred)).long().cpu().sum()
@@ -118,8 +117,8 @@ def test(model,test_loader):
 
 if __name__ == '__main__':
  
-    if len(sys.argv) == 3:
-        print("Usage: python assignment.py <number> <number>")
+    if len(sys.argv) != 4:
+        print('Usage: python "DL Applications in Computer Vision.py" <digit> <digit> <epochs>')
         sys.exit(1)
 
     input_data_one = sys.argv[1].strip()
