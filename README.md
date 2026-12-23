@@ -30,6 +30,9 @@ Training uses the first 20,000 MNIST training images and tests on the first 1,00
 |---|---|
 | `DL Applications in Computer Vision.py` | Model, data loading, training and evaluation |
 | `DL Applications in Computer Vision.pdf` | Write-up |
-| `data.zip` | Archived copy of the MNIST data |
 
 **Tech:** Python, PyTorch, torchvision
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
